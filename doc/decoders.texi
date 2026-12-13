@@ -188,6 +188,33 @@ Output all spatial layers of a scalable AV1 bitstream. The default value is fals
 
 @end table
 
+@section libdav2d
+
+dav2d AV2 decoder.
+
+libdav2d allows libavcodec to decode the AOMedia Video 2 (AV2) codec.
+Requires the presence of the libdav2d headers and library during configuration.
+You need to explicitly configure the build with @code{--enable-libdav2d}.
+
+@subsection Options
+
+The following options are supported by the libdav2d wrapper.
+
+@table @option
+
+@item max_frame_delay
+Set max amount of frames the decoder may buffer internally. The default value is 0
+(autodetect).
+
+@item oppoint
+Select an operating point of a scalable AV2 bitstream (0 - 31). Defaults to the
+internal default of the library.
+
+@item alllayers
+Output all layers of a scalable AV2 bitstream. The default value is false.
+
+@end table
+
 @section libdavs2
 
 AVS2-P2/IEEE1857.4 video decoder wrapper.
