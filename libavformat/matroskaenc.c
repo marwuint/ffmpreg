@@ -25,6 +25,7 @@
 #include "config_components.h"
 
 #include "av1.h"
+#include "av2.h"
 #include "avc.h"
 #include "hevc.h"
 #include "avformat.h"
@@ -1137,6 +1138,12 @@ static int mkv_assemble_native_codecprivate(AVFormatContext *s, AVIOContext *dyn
                                       extradata_size, 1);
         else
             *size_to_reserve = (AV1_SANE_SEQUENCE_HEADER_MAX_BITS + 7) / 8 + 100;
+        break;
+    case AV_CODEC_ID_AV2:
+        if (extradata_size)
+            return ff_isom_write_av2c(dyn_cp, extradata, extradata_size);
+        // Filled in from the first key temporal unit.
+        *size_to_reserve = 512;
         break;
 #if CONFIG_MATROSKA_MUXER
     case AV_CODEC_ID_FLAC:
@@ -3116,6 +3123,26 @@ static int mkv_check_new_extra_data(AVFormatContext *s, const AVPacket *pkt)
                 return ret;
         } else if (!par->extradata_size)
             return AVERROR_INVALIDDATA;
+        break;
+    case AV_CODEC_ID_AV2:
+        // Encoders know the sequence header only once they code: take it from the first key.
+        if (!par->extradata_size && mkv->track.bc && (pkt->flags & AV_PKT_FLAG_KEY)) {
+            AVIOContext *dyn;
+            uint8_t *av2c;
+            int av2c_size;
+
+            ret = avio_open_dyn_buf(&dyn);
+            if (ret < 0)
+                return ret;
+            ret = ff_isom_write_av2c(dyn, pkt->data, pkt->size);
+            av2c_size = avio_close_dyn_buf(dyn, &av2c);
+            if (ret >= 0)
+                ret = mkv_update_codecprivate(s, mkv, av2c, av2c_size,
+                                              par, mkv->track.bc, track, 0);
+            av_free(av2c);
+            if (ret < 0 && ret != AVERROR_INVALIDDATA)
+                return ret;
+        }
         break;
     default:
         if (side_data_size)

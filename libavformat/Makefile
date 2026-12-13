@@ -8,6 +8,7 @@ HEADERS = avformat.h                                                    \
 
 OBJS = allformats.o         \
        av1.o                \
+       av2.o                \
        avlanguage.o         \
        avformat.o           \
        avio.o               \
