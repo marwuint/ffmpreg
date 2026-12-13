@@ -815,6 +815,7 @@ extern const FFCodec ff_librsvg_decoder;
 extern const FFCodec ff_libshine_encoder;
 extern const FFCodec ff_libspeex_encoder;
 extern const FFCodec ff_libspeex_decoder;
+extern const FFCodec ff_libnyav2_encoder;
 extern const FFCodec ff_libsvtav1_encoder;
 extern const FFCodec ff_libsvtjpegxs_encoder;
 extern const FFCodec ff_libsvtjpegxs_decoder;
