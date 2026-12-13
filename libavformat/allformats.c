@@ -92,6 +92,7 @@ extern const FFOutputFormat ff_astc_muxer;
 extern const FFInputFormat  ff_au_demuxer;
 extern const FFOutputFormat ff_au_muxer;
 extern const FFInputFormat  ff_av1_demuxer;
+extern const FFInputFormat  ff_av2_obu_demuxer;
 extern const FFInputFormat  ff_avi_demuxer;
 extern const FFOutputFormat ff_avi_muxer;
 extern const FFOutputFormat ff_avif_muxer;
