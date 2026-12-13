@@ -2017,6 +2017,13 @@ static const AVCodecDescriptor codec_descriptors[] = {
         .long_name = NULL_IF_CONFIG_SMALL("Infinity IMM6"),
         .props     = AV_CODEC_PROP_LOSSY | AV_CODEC_PROP_REORDER,
     },
+    {
+        .id        = AV_CODEC_ID_AV2,
+        .type      = AVMEDIA_TYPE_VIDEO,
+        .name      = "av2",
+        .long_name = NULL_IF_CONFIG_SMALL("Alliance for Open Media AV2"),
+        .props     = AV_CODEC_PROP_LOSSY | AV_CODEC_PROP_LOSSLESS | AV_CODEC_PROP_REORDER,
+    },
 
     /* various PCM "codecs" */
     {

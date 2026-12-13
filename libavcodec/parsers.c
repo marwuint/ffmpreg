@@ -29,6 +29,7 @@ extern const FFCodecParser ff_ahx_parser;
 extern const FFCodecParser ff_amr_parser;
 extern const FFCodecParser ff_apv_parser;
 extern const FFCodecParser ff_av1_parser;
+extern const FFCodecParser ff_av2_parser;
 extern const FFCodecParser ff_avs2_parser;
 extern const FFCodecParser ff_avs3_parser;
 extern const FFCodecParser ff_bmp_parser;
