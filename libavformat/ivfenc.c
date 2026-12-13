@@ -32,9 +32,10 @@ static int ivf_init(AVFormatContext *s)
     AVCodecParameters *par = s->streams[0]->codecpar;
 
     if (!(par->codec_id == AV_CODEC_ID_AV1 ||
+          par->codec_id == AV_CODEC_ID_AV2 ||
           par->codec_id == AV_CODEC_ID_VP8 ||
           par->codec_id == AV_CODEC_ID_VP9)) {
-        av_log(s, AV_LOG_ERROR, "Currently only VP8, VP9 and AV1 are supported!\n");
+        av_log(s, AV_LOG_ERROR, "Currently only VP8, VP9, AV1 and AV2 are supported!\n");
         return AVERROR(EINVAL);
     }
 
@@ -61,7 +62,8 @@ static int ivf_write_header(AVFormatContext *s)
     avio_wl16(pb, 32); // header length
     avio_wl32(pb,
               par->codec_id == AV_CODEC_ID_VP9 ? AV_RL32("VP90") :
-              par->codec_id == AV_CODEC_ID_VP8 ? AV_RL32("VP80") : AV_RL32("AV01"));
+              par->codec_id == AV_CODEC_ID_VP8 ? AV_RL32("VP80") :
+              par->codec_id == AV_CODEC_ID_AV2 ? AV_RL32("AV02") : AV_RL32("AV01"));
     avio_wl16(pb, par->width);
     avio_wl16(pb, par->height);
     avio_wl32(pb, s->streams[0]->time_base.den);
@@ -108,6 +110,7 @@ static const AVCodecTag codec_ivf_tags[] = {
     { AV_CODEC_ID_VP8,  MKTAG('V', 'P', '8', '0') },
     { AV_CODEC_ID_VP9,  MKTAG('V', 'P', '9', '0') },
     { AV_CODEC_ID_AV1,  MKTAG('A', 'V', '0', '1') },
+    { AV_CODEC_ID_AV2,  MKTAG('A', 'V', '0', '2') },
     { AV_CODEC_ID_NONE, 0 }
 };
 
