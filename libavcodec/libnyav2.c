@@ -97,6 +97,30 @@ static int add_int_argument(Arguments *args, const char *name, int64_t value)
     return add_argument(args, name, text);
 }
 
+static int add_color_arguments(AVCodecContext *avctx, Arguments *args)
+{
+    const AVPixFmtDescriptor *desc = av_pix_fmt_desc_get(avctx->pix_fmt);
+    int ret = 0;
+
+    if (avctx->color_primaries != AVCOL_PRI_UNSPECIFIED)
+        ret = add_int_argument(args, "color-primaries", avctx->color_primaries);
+    if (ret >= 0 && avctx->color_trc != AVCOL_TRC_UNSPECIFIED)
+        ret = add_int_argument(args, "transfer-characteristics", avctx->color_trc);
+    if (ret >= 0 && avctx->colorspace != AVCOL_SPC_UNSPECIFIED)
+        ret = add_int_argument(args, "matrix-coefficients", avctx->colorspace);
+    if (ret >= 0 && avctx->color_range != AVCOL_RANGE_UNSPECIFIED)
+        ret = add_int_argument(args, "color-range", avctx->color_range == AVCOL_RANGE_JPEG);
+
+    if (ret >= 0 && desc->log2_chroma_w && avctx->chroma_sample_location != AVCHROMA_LOC_UNSPECIFIED) {
+        // AV2 positions start at zero. Only the horizontal offset matters for 4:2:2.
+        int pos = avctx->chroma_sample_location - AVCHROMA_LOC_LEFT;
+        if (!desc->log2_chroma_h)
+            pos &= 1;
+        ret = add_int_argument(args, "chroma-sample-position", pos);
+    }
+    return ret;
+}
+
 /* The wrapper's own options first, so that nyav2-params can override them. */
 static int build_arguments(AVCodecContext *avctx, Arguments *args)
 {
@@ -119,6 +143,8 @@ static int build_arguments(AVCodecContext *avctx, Arguments *args)
     }
     if (ret >= 0 && avctx->rc_max_rate > avctx->bit_rate)
         ret = add_int_argument(args, "mbr", avctx->rc_max_rate / 1000);
+    if (ret >= 0)
+        ret = add_color_arguments(avctx, args);
     while (ret >= 0 && (en = av_dict_iterate(ctx->params, en)))
         ret = add_argument(args, en->key, en->value);
     return ret;
